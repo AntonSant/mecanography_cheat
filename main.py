@@ -8,7 +8,7 @@ def main() -> None:
     # Build an absolute path to avoid Windows backslash escape issues
     image_path = Path(__file__).resolve().parent / "screenshots" / "image.png"
     text = read(image_path)
-    pyautogui.write(text, interval=0.0)
+    pyautogui.write(text, interval=0.01)
     print(text)
     # Remove the screenshot after processing to avoid reuse
     try:
