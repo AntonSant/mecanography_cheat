@@ -1,0 +1,6 @@
+easyocr
+torch
+numpy
+pillow
+opencv-python
+pyautogui

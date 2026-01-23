@@ -59,11 +59,17 @@ def read(image_path: Path) -> str:
     final_paragraph = list[str]()
     for bbox, text, confidence in result:
         # Clean up extra spaces
-        text_cleaned = text.replace(" ", "").replace("0", "o").replace("8", "s").lower()
+        text_cleaned = (
+            text.replace(" ", "")
+            .replace("0", "o")
+            .replace("8", "s")
+            .replace("5", "s")
+            .replace("1", "l")
+            .replace("$", "s")
+            .lower()
+        )
         final_paragraph.append(text_cleaned)
 
     final_paragraph[0] = final_paragraph[0][0].upper() + final_paragraph[0][1:]
 
     return " ".join(final_paragraph)
-
-
