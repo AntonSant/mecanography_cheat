@@ -57,6 +57,7 @@ def read(image_path: Path) -> str:
         low_text=0.4,
     )
     final_paragraph = list[str]()
+    primer = True
     for bbox, text, confidence in result:
         # Clean up extra spaces
         text_cleaned = (
@@ -66,9 +67,12 @@ def read(image_path: Path) -> str:
             .replace("5", "s")
             .replace("1", "l")
             .replace("$", "s")
-            .lower()
+            .replace("9", "g")
         )
+        if not primer and final_paragraph[-1][-1] != ".":
+            text_cleaned = text_cleaned.lower()
         final_paragraph.append(text_cleaned)
+        primer = False
 
     final_paragraph[0] = final_paragraph[0][0].upper() + final_paragraph[0][1:]
 
